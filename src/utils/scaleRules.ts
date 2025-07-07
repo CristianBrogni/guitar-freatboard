@@ -120,7 +120,7 @@ export function getAllScales(): ScalePattern[] {
   const scales: ScalePattern[] = [];
   
   for (const note of CHROMATIC_NOTES) {
-    for (const [scaleKey, scaleRule] of Object.entries(SCALE_RULES)) {
+    for (const [, scaleRule] of Object.entries(SCALE_RULES)) {
       try {
         const scaleNotes = generateScale(note, scaleRule);
         scales.push({
