@@ -1,6 +1,5 @@
 import React from "react";
 import { SCALE_RULES } from "../utils/scaleRules";
-import type { ScaleRule } from "../utils/scaleRules";
 
 export const ScaleRulesViewer: React.FC = () => {
   const formatIntervals = (intervals: number[]): string => {
