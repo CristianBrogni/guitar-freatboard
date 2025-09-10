@@ -1,5 +1,9 @@
 import React from "react";
-import { findScalePositions, findNotePositions, getFretboardCoordinates } from "../utils/fretboardNotes";
+import {
+  findScalePositions,
+  findNotePositions,
+  getFretboardCoordinates,
+} from "../utils/fretboardNotes";
 
 const NUM_STRINGS = 6;
 const NUM_FRETS = 12;
@@ -16,22 +20,31 @@ export interface FretboardProps {
   scaleNotes?: string[];
 }
 
-export const Fretboard: React.FC<FretboardProps> = ({ 
-  selectedNotes = [], 
-  scaleNotes = [] 
+export const Fretboard: React.FC<FretboardProps> = ({
+  selectedNotes = [],
+  scaleNotes = [],
 }) => {
   // Encontrar posições das notas selecionadas
-  const selectedNotePositions = selectedNotes.flatMap(note => 
+  const selectedNotePositions = selectedNotes.flatMap((note) =>
     findNotePositions(note, NUM_FRETS)
   );
 
   // Encontrar posições das notas da escala
-  const scaleNotePositions = scaleNotes.length > 0 
-    ? findScalePositions(scaleNotes, NUM_FRETS)
-    : [];
+  const scaleNotePositions =
+    scaleNotes.length > 0 ? findScalePositions(scaleNotes, NUM_FRETS) : [];
 
   return (
-    <svg width={WIDTH} height={HEIGHT} style={{ background: "#8B4513" }}>
+    <svg
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      preserveAspectRatio="xMidYMid meet"
+      style={{
+        width: "100%",
+        height: "auto",
+        display: "block",
+        background: "#8B4513",
+        maxWidth: "100%",
+      }}
+    >
       {/* Área do braço da guitarra */}
       <rect
         x={30}
@@ -42,7 +55,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
         stroke="#654321"
         strokeWidth={2}
       />
-      
+
       {/* Cordas */}
       {Array.from({ length: NUM_STRINGS }, (_, i) => {
         const y = 30 + i * STRING_SPACING;
@@ -82,8 +95,22 @@ export const Fretboard: React.FC<FretboardProps> = ({
           // Dois marcadores no traste 12
           return (
             <>
-              <circle key={`marker-${fret}-1`} cx={x} cy={HEIGHT / 2 - 10} r={6} fill="gray" opacity={0.5} />
-              <circle key={`marker-${fret}-2`} cx={x} cy={HEIGHT / 2 + 10} r={6} fill="gray" opacity={0.5} />
+              <circle
+                key={`marker-${fret}-1`}
+                cx={x}
+                cy={HEIGHT / 2 - 10}
+                r={6}
+                fill="gray"
+                opacity={0.5}
+              />
+              <circle
+                key={`marker-${fret}-2`}
+                cx={x}
+                cy={HEIGHT / 2 + 10}
+                r={6}
+                fill="gray"
+                opacity={0.5}
+              />
             </>
           );
         }
